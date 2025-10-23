@@ -1,7 +1,10 @@
+import jdk.internal.icu.impl.StringPrepDataReader;
+
 import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.TimeZone;
 
+/*
 public class LeerFicheroConBuffer {
     static final String
             FILE_NAME1 = "./complementos/datos_1_de_2.txt",
@@ -20,18 +23,26 @@ public class LeerFicheroConBuffer {
         int dat;
         long comienzoL = System.currentTimeMillis();
 
-        while ((dat=fis.read())!=-1);
+        StringPrepDataReader fis;
+        while ((dat = fis.read())!=-1){
+            System.out.println((char) dat);
+        };
 
         long finL = System.currentTimeMillis();
         long intervalo = finL - comienzoL;
 
+        //Formateo del tiempo
+        SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss:SS");
+        dateFormat.setTimeZone(TimeZone.getTimeZone("GMT"));
+        System.out.println("");
 
         //Maquillaje, Formateo para mostrarlo bien
         SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss:SS");
         dateFormat.setTimeZone(TimeZone.getTimeZone("GMT"));
 
         System.out.println("\nFin del programa");
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-    }
+           // catch(IOException e) {
+            //e.printStackTrace();
+        }
+    */
